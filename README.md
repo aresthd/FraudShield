@@ -729,47 +729,6 @@ Potential improvements for the next iteration include:
 ## Conclusion
 FraudShield demonstrates an end-to-end real-time streaming architecture for banking fraud detection.
 
-The complete pipeline is:
-
-```text
-                 +-------------------+
-                 | Python Generator  |
-                 +---------+---------+
-                           |
-                           v
-                  transactions_raw
-                           |
-                           v
-                +---------------------+
-                | Transaction         |
-                | Enrichment          |
-                |                     |
-                | Flink               |
-                +----------+----------+
-                           |
-                           v
-                transactions_enriched
-                           |
-                           v
-                +---------------------+
-                | Stateful Fraud      |
-                | Engine              |
-                |                     |
-                | Flink               |
-                +----------+----------+
-                           |
-                  +--------+--------+
-                  |                 |
-                  v                 v
-           fraud_results      fraud_alerts
-                  |                 |
-                  v                 v
-             PostgreSQL         Alerting
-                                    |
-                                    v
-                               Telegram
-```
-
 The project demonstrates several important Data Engineering concepts:
 
 - Event-driven architecture
